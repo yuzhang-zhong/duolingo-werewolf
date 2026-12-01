@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" role="img">
+  <title>两面组旗就位，帘后封好匿名选择</title>
+  <style>
+    @keyframes flagL{0%{transform-origin:84px 89px;transform:translate(-53px,4px) rotate(-26deg);}19%{transform-origin:84px 89px;transform:translate(8px,0) rotate(7deg);}34%{transform-origin:84px 89px;transform:none;}100%{transform-origin:84px 89px;transform:none;}}
+    @keyframes flagR{0%{transform-origin:236px 89px;transform:translate(53px,4px) rotate(26deg);}19%{transform-origin:236px 89px;transform:translate(-8px,0) rotate(-7deg);}34%{transform-origin:236px 89px;transform:none;}100%{transform-origin:236px 89px;transform:none;}}
+    @keyframes curtainL{0%{transform-origin:93px 50px;transform:translateX(-106px);}22%{transform-origin:93px 50px;transform:translateX(-106px);}41%{transform-origin:93px 50px;transform:translateX(104px);}53%{transform-origin:93px 50px;transform:translateX(104px);}76%{transform-origin:93px 50px;transform:translateX(-5px);}89%{transform-origin:93px 50px;transform:none;}100%{transform-origin:93px 50px;transform:none;}}
+    @keyframes curtainR{0%{transform-origin:227px 50px;transform:translateX(106px);}22%{transform-origin:227px 50px;transform:translateX(106px);}41%{transform-origin:227px 50px;transform:translateX(-104px);}53%{transform-origin:227px 50px;transform:translateX(-104px);}76%{transform-origin:227px 50px;transform:translateX(5px);}89%{transform-origin:227px 50px;transform:none;}100%{transform-origin:227px 50px;transform:none;}}
+    @keyframes envelope{0%{transform-origin:160px 81px;transform:translateY(62px) scale(.68);}39%{transform-origin:160px 81px;transform:translateY(62px) scale(.68);}56%{transform-origin:160px 81px;transform:translateY(-5px) scale(1.07);}70%{transform-origin:160px 81px;transform:none;}100%{transform-origin:160px 81px;transform:none;}}
+    @keyframes lid{0%{transform-origin:160px 64px;transform:scaleY(-.86);}53%{transform-origin:160px 64px;transform:scaleY(-.86);}70%{transform-origin:160px 64px;transform:scaleY(1.15);}78%{transform-origin:160px 64px;transform:scaleY(.93);}87%{transform-origin:160px 64px;transform:none;}100%{transform-origin:160px 64px;transform:none;}}
+    @keyframes seal{0%{transform-origin:160px 81px;transform:translateY(-57px) scale(1.35);opacity:0;}58%{transform-origin:160px 81px;transform:translateY(-57px) scale(1.35);opacity:0;}65%{transform-origin:160px 81px;transform:translateY(-29px) scale(1.1);opacity:1;}77%{transform-origin:160px 81px;transform:translateY(3px) scale(1.14,.76);opacity:1;}87%{transform-origin:160px 81px;transform:translateY(-3px) scale(.94,1.1);opacity:1;}100%{transform-origin:160px 81px;transform:none;opacity:1;}}
+    @keyframes shade{0%{transform-origin:160px 106px;transform:scaleX(.4);opacity:0.2;}34%{transform-origin:160px 106px;transform:scaleX(.5);opacity:0.3;}80%{transform-origin:160px 106px;transform:none;opacity:1;}100%{transform-origin:160px 106px;transform:none;opacity:1;}}
+    @keyframes undecided{0%{opacity:1;transform:translate(-23px,5px) rotate(-12deg)}18%{opacity:1;transform:translate(3px,-2px) rotate(3deg)}32%{opacity:1;transform:none}47%{opacity:0;transform:translateY(16px) scale(.8)}100%{opacity:0}}
+    @media (prefers-reduced-motion:no-preference){
+      .undecided{transform-origin:160px 76px;animation:undecided 2350ms ease-in-out 1;}
+      .flagL{animation:flagL 2350ms cubic-bezier(.35,.04,.34,1) 1;}
+      .flagR{animation:flagR 2350ms cubic-bezier(.35,.04,.34,1) 1;}
+      .curtainL{animation:curtainL 2350ms cubic-bezier(.35,.04,.34,1) 1;}
+      .curtainR{animation:curtainR 2350ms cubic-bezier(.35,.04,.34,1) 1;}
+      .envelope{animation:envelope 2350ms cubic-bezier(.35,.04,.34,1) 1;}
+      .lid{animation:lid 2350ms cubic-bezier(.35,.04,.34,1) 1;}
+      .seal{animation:seal 2350ms cubic-bezier(.35,.04,.34,1) 1;}
+      .shade{animation:shade 2350ms cubic-bezier(.35,.04,.34,1) 1;}
+    }
+  </style>
+  <rect width="320" height="120" fill="#D6F5E6"/>
+  <path fill="#AFDECF" d="M0 93q48-18 95-8t90 2q54-15 135 1v32H0Z"/>
+  <ellipse class="shade" cx="160" cy="106" rx="93" ry="6" fill="#8DCDBA"/>
+  <g class="undecided" opacity="0"><rect x="134" y="50" width="52" height="41" rx="7" fill="#C99768"/><rect x="134" y="46" width="52" height="42" rx="7" fill="#FFF2CB"/><path fill="#B7B2DC" d="M148 57h22q5 0 5 5v6q0 5-5 5h-9l-7 5v-5h-6q-4 0-4-5v-6q0-5 4-5Z"/><g fill="#5D5E89"><circle cx="153" cy="65" r="1.8"/><circle cx="160" cy="65" r="1.8"/><circle cx="167" cy="65" r="1.8"/></g></g>
+  <g class="flagL"><g transform="rotate(-8 86 91)"><rect x="78" y="18" width="7" height="79" rx="3.5" fill="#364561"/><circle cx="81.5" cy="20" r="5" fill="#7164D9"/><path fill="#7266E6" d="M84 23q17-9 30-4 12 4 24-2v34q-13 7-27 2-12-3-27 3Z"/><path d="m100 43 6-14 7 14m-11-4h9" fill="none" stroke="#FFF" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+  <g class="flagR"><g transform="rotate(8 234 91)"><rect x="235" y="18" width="7" height="79" rx="3.5" fill="#364561"/><circle cx="238.5" cy="20" r="5" fill="#7164D9"/><path fill="#7266E6" d="M236 23q-17-9-30-4-12 4-24-2v34q13 7 27 2 12-3 27 3Z"/><path d="M205 29v15h6c7 0 8-8 1-8 6 0 6-7 0-7zm1 7h5" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round"/></g></g>
+  <g class="envelope"><rect x="110" y="59" width="100" height="43" rx="9" fill="#C88243"/><rect x="110" y="56" width="100" height="44" rx="9" fill="#FFE6AA"/><path d="m114 95 30-21m62 21-30-21" stroke="#EDBD7B" stroke-width="4" stroke-linecap="round"/><g class="lid"><path fill="#F3BB6D" d="M110 64q0-6 8-6h84q8 0 8 6l-42 28q-8 5-16 0Z"/><path fill="#FFF4D4" d="M110 61q0-6 8-6h84q8 0 8 6l-42 27q-8 5-16 0Z"/></g></g>
+  <g class="seal"><circle cx="160" cy="83" r="14" fill="#286E69"/><g fill="none" stroke="#BBF3DA" stroke-width="3.4"><path d="M155 82v-4a5 5 0 0 1 10 0v4"/></g><rect x="152.5" y="81" width="15" height="11" rx="3" fill="#BBF3DA"/><circle cx="160" cy="86" r="1.8" fill="#286E69"/></g>
+  <g class="curtainL"><path fill="#529B98" d="M-18-6h69l10 14-22 100-20-8-14 7-23-8Z"/><path fill="#7CC6AE" d="M-18-6h76l-19 93-12-5 5-71-12 82-15 6 1-77-8 79-16-8Z"/></g>
+  <g class="curtainR"><path fill="#529B98" d="M338-6h-69l-10 14 22 100 20-8 14 7 23-8Z"/><path fill="#7CC6AE" d="M338-6h-76l19 93 12-5-5-71 12 82 15 6-1-77 8 79 16-8Z"/></g>
+</svg>

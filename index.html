@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/role-icons/狼人.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="room.css">
+  <title>后会狼人杀</title>
+</head>
+<body>
+  <main id="homeView" class="phone">
+    <header id="appMast" class="mast">
+      <button id="libraryBack" class="round-button" data-page="lobby" aria-label="返回首页" hidden><i data-icon="back"></i></button>
+      <h1 id="screenTitle" tabindex="-1">后会狼人杀</h1>
+      <nav id="libraryNav" aria-label="查阅">
+        <button data-page="topics"><i data-icon="layers"></i><span>题库</span></button>
+        <button data-page="roles"><i data-icon="book"></i><span>图鉴</span></button>
+      </nav>
+    </header>
+    <section id="homeContent"></section>
+  </main>
+  <main id="roomView" class="phone" hidden></main>
+  <dialog id="panel" aria-labelledby="panelTitle"><div class="panel-shell"><div class="panel-head"><h2 id="panelTitle"></h2><button class="round-button" id="panelClose" aria-label="关闭"><i data-icon="close"></i></button></div><div id="panelBody"></div></div></dialog>
+  <script src="icons.js"></script>
+  <script src="assets/motion.js"></script>
+  <script src="game-engine.js"></script>
+  <script src="room.js"></script>
+  <script src="lobby.js"></script>
+  <script src="friends.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+  <title>乌鸦</title>
+  <g fill="none" stroke="#302D42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m34 43-1 10-6 3m6-3 5 1m3-14 1 10 5 1"/>
+    <path fill="#55546E" d="m6 47 11-17 12-9 3-8 8-5 9 4 3 6 8 6-13 1-4 11-9 9-10 1-12 8 4-9Z"/>
+  </g>
+  <path fill="#A99AC6" d="m30 21 4-7 6-5 8 4-9 1Z"/>
+  <path fill="#302D42" d="m40 22 11-4 7 5-11 1-4 10-4 5Z"/>
+  <path fill="#A99AC6" d="m19 30 13-8 8 1-15 8-15 12Z"/>
+  <path fill="#302D42" d="m12 45 14-13 14-9-6 12-15 7Z"/>
+  <path fill="#77A99E" d="m28 39 9-9-4 8-8 5Z"/>
+  <path fill="#F7EDDC" d="m42 16 4-1-2 3Z"/>
+</svg>

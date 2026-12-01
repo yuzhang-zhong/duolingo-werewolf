@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f6">
+<title>角色模型 · 后会狼人杀</title>
+<style>
+:root{color-scheme:light;--ink:#292833;--muted:#666471;--line:#d9d7d3;--violet:#6252b6;--paper:#faf9f6;font:15px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select,label.file-btn{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,.file-btn:focus-within{outline:3px solid #8276d4;outline-offset:3px}.shell{max-width:1376px;margin:auto;padding:0 clamp(16px,4vw,60px) 32px}
+header{height:76px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);margin-bottom:26px}.brand{display:flex;align-items:center;gap:8px;font-weight:750;white-space:nowrap}.brand svg{width:30px;height:30px}.slash{color:#a9a6ae}header h1{font-size:16px;font-weight:550;margin:0;color:#5a5866}.file-btn{margin-left:auto;border:1px solid var(--ink);border-radius:8px;padding:8px 13px;display:inline-flex;align-items:center;gap:7px;font-weight:650}.file-btn input{position:absolute;opacity:0;width:1px;height:1px}.file-btn svg,.view-icon{width:18px;height:18px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,272px);gap:clamp(19px,3vw,42px);align-items:start}.stage{min-width:0;position:relative;border-radius:16px;overflow:hidden;isolation:isolate;background:#efeeeb;border:1px solid #e1dfdc}.stage.dragging{outline:3px dashed var(--violet);outline-offset:-7px}
+canvas{width:100%;height:clamp(370px,68vh,700px);display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.stage-tools{display:flex;position:absolute;top:14px;right:14px;background:#faf9f6ed;border:1px solid #dedbd8;border-radius:9px;padding:3px;gap:1px}.stage-tools button{background:transparent;color:#615f69;border:0;border-radius:6px;padding:6px 10px;font-size:13px}.stage-tools button[aria-pressed=true]{color:#fff;background:#51496d}.gesture{position:absolute;left:16px;bottom:12px;margin:0;color:#615e66;font-size:12px;pointer-events:none}.notice{position:absolute;z-index:2;left:10%;right:10%;top:48%;text-align:center;padding:12px;background:#faf9f6f5;border-radius:9px}.notice:empty{display:none}
+.panel{padding:12px 0}.panel h2{font-size:clamp(32px,3.4vw,50px);line-height:1.1;letter-spacing:-.055em;margin:0 0 26px;overflow-wrap:anywhere}.field{margin:19px 0}.field label,.stat dt{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}.field select{width:100%;min-height:40px;border:1px solid #c9c6ca;border-radius:6px;background:#fff;color:var(--ink);padding:6px 9px}.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin:22px 0 0;padding-top:16px}.stats dd{font:600 20px/1.25 Consolas,monospace;margin:0;letter-spacing:-.04em}.transport{display:flex;gap:12px;align-items:center;padding:12px 0 0;min-width:0}.play{width:42px;height:40px;display:grid;place-items:center;background:var(--ink);color:white;border:0;border-radius:7px;flex:none}.play svg{width:18px;height:18px}.play:disabled{opacity:.45}.track{min-width:40px;flex:1;accent-color:var(--violet);cursor:pointer}.clock{font:13px/1 Consolas,monospace;white-space:nowrap;color:#514f5d}.loop{background:none;border:0;color:var(--muted);font-size:13px;padding:8px 2px;white-space:nowrap}.loop[aria-pressed=true]{color:#594ba7;font-weight:700}.status{font-size:12px;line-height:1.6;color:var(--muted);margin:17px 0 0}.status:empty{display:none}
+@media(max-width:720px){header{height:60px;margin-bottom:14px;gap:8px}.shell{padding:0 13px 22px}.file-btn{padding:6px 9px;font-size:13px}.brand{font-size:14px}.brand svg{width:25px}.slash{display:none}header h1{font-size:13px}main{grid-template-columns:1fr;gap:15px}.panel{padding:4px 1px;display:grid;grid-template-columns:1fr 1fr;gap:11px 14px}.panel h2{grid-column:1/-1;font-size:29px;margin:0}.field{margin:0;min-width:0}.stats{margin:0;grid-column:1/-1}.status{grid-column:1/-1;margin:0}.stage-tools{top:8px;right:8px}.stage-tools button{padding:5px 8px}.gesture{left:11px;bottom:8px;font-size:11px}canvas{height:clamp(285px,53vh,475px)}.transport{gap:8px}.clock{font-size:11px}}
+</style>
+</head><body>
+<div class="shell">
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#8174d5" d="M13 4h11a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6h-2l-5 4v-4h-4a6 6 0 0 1-6-6v-6a6 6 0 0 1 6-6Z"/><path fill="#423e77" d="M8 12h8a6 6 0 0 1 6 6v4a6 6 0 0 1-6 6h-5l-5 3v-4a5 5 0 0 1-4-5v-4a6 6 0 0 1 6-6Z"/><path d="M8 19v3m6-3v3m3-12v3m6-3v3" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>后会狼人杀</div>
+    <span class="slash" aria-hidden="true">/</span><h1>模型预览</h1>
+    <label class="file-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>打开 GLB<input id="open" type="file" multiple accept=".glb,model/gltf-binary" aria-label="选择一个或多个 GLB 文件"></label>
+  </header>
+  <main><section>
+    <div class="stage" id="stage">
+      <canvas id="view" tabindex="0" aria-label="三维角色模型。拖动或使用方向键旋转，滚轮或加减键缩放。"></canvas>
+      <div class="stage-tools" aria-label="观察角度"><button data-angle="0" aria-pressed="true">正面</button><button data-angle="90" aria-pressed="false">侧面</button><button data-angle="180" aria-pressed="false">背面</button></div>
+      <p id="notice" class="notice" role="status">正在准备模型…</p><p class="gesture">拖动旋转 · 滚轮或双指缩放</p>
+    </div>
+    <div class="transport"><button id="play" class="play" aria-label="播放" disabled></button><input id="track" class="track" type="range" min="0" max="1" value="0" step=".001" aria-label="动作进度" disabled><output class="clock" id="time">0.00 / 0.00 秒</output><button class="loop" id="loop" aria-pressed="true">循环</button></div>
+  </section>
+  <aside class="panel"><h2 id="name">角色模型</h2>
+    <div class="field"><label for="roles">角色</label><select id="roles" aria-label="选择角色模型"></select></div>
+    <div class="field"><label for="clips">骨骼动作</label><select id="clips" aria-label="选择骨骼动作" disabled></select></div>
+    <dl class="stats"><div class="stat"><dt>三角面</dt><dd id="faces">—</dd></div><div class="stat"><dt>骨骼</dt><dd id="bones">—</dd></div></dl>
+    <p class="status" id="status" aria-live="polite"></p>
+  </aside></main>
+</div>
+<script id="example" type="application/octet-stream"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const canvas=$("view"), status=$("status"), notice=$("notice");
+const ROLES="狼人 狼美人 预言家 女巫 守卫 猎人 禁言长老 白痴 骑士 乌鸦 白狼王 守墓人 魔术师 平民".split(" ");
+const online=/^https?:$/.test(location.protocol), local=new Map();
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), identity=()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+const playGlyph='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 2.5q0-1 1-.4l11 7q1 .8 0 1.6l-11 7q-1 .6-1-.4Z"/></svg>';
+const pauseGlyph='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14" rx="1.3"/><rect x="11.5" y="3" width="4.5" height="14" rx="1.3"/></svg>';
+function multiply(out,a,b){
+  for(let c=0;c<4;c++){const i=c*4,x=b[i],y=b[i+1],z=b[i+2],w=b[i+3];
+    for(let r=0;r<4;r++)out[i+r]=a[r]*x+a[4+r]*y+a[8+r]*z+a[12+r]*w;}
+  return out;
+}
+function trs(out,t,q,s){
+  const [x,y,z,w]=q,xx=2*x*x,yy=2*y*y,zz=2*z*z,xy=2*x*y,xz=2*x*z,yz=2*y*z,xw=2*x*w,yw=2*y*w,zw=2*z*w;
+  out.set([(1-yy-zz)*s[0],(xy+zw)*s[0],(xz-yw)*s[0],0,(xy-zw)*s[1],(1-xx-zz)*s[1],(yz+xw)*s[1],0,(xz+yw)*s[2],(yz-xw)*s[2],(1-xx-yy)*s[2],0,t[0],t[1],t[2],1]);
+}
+function normalise(q){const k=Math.hypot(...q)||1; for(let i=0;i<q.length;i++)q[i]/=k;}
+function slerp(out,a,b,f){
+  let cos=0;for(let j=0;j<4;j++)cos+=a[j]*b[j];const sign=cos<0?-1:1;cos=Math.min(1,Math.abs(cos));
+  let wa=1-f,wb=f;if(cos<.9995){const ang=Math.acos(cos),den=Math.sin(ang);wa=Math.sin((1-f)*ang)/den;wb=Math.sin(f*ang)/den;}
+  for(let j=0;j<4;j++)out[j]=wa*a[j]+wb*sign*b[j];normalise(out);
+}
+function readGLB(buffer){
+  const d=new DataView(buffer);
+  if(d.byteLength<20||d.getUint32(0,true)!==0x46546c67||d.getUint32(4,true)!==2||d.getUint32(8,true)!==d.byteLength)throw Error("请选择完整的 glTF 2.0 二进制文件。");
+  let json,bin;for(let i=12;i+8<=d.byteLength;){const n=d.getUint32(i,true),tag=d.getUint32(i+4,true);i+=8;if(i+n>d.byteLength)throw Error("GLB 数据不完整。");
+    if(tag===0x4e4f534a)json=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,i,n)).trim());
+    else if(tag===0x004e4942)bin=new Uint8Array(buffer,i,n);i+=n;}
+  if(!json||!bin||json.buffers?.length!==1||json.buffers[0].uri)throw Error("请使用内嵌网格与动画数据的 GLB。");
+  const kinds={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array};
+  const dims={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16}, cache=new Map();
+  function accessor(id){
+    if(cache.has(id))return cache.get(id);
+    const a=json.accessors[id],v=json.bufferViews[a?.bufferView],T=kinds[a?.componentType],k=dims[a?.type];
+    if(!v||!T||!k||a.sparse||v.buffer!==0)throw Error("此 GLB 的数据格式不在角色查看器支持范围内。");
+    const size=T.BYTES_PER_ELEMENT, step=v.byteStride||size*k, start=(v.byteOffset||0)+(a.byteOffset||0), end=start+(a.count-1)*step+k*size;
+    if(!Number.isSafeInteger(a.count)||a.count<1||start%size||step%size||step<k*size||end>(v.byteOffset||0)+v.byteLength||end>bin.byteLength)throw Error("模型数据范围有误。");
+    let data=new T(bin.buffer,bin.byteOffset+start,(end-start)/size);
+    if(step!==size*k){const dense=new T(a.count*k);for(let n=0;n<a.count;n++)dense.set(data.subarray(n*step/size,n*step/size+k),n*k);data=dense;}
+    const result={data,k,count:a.count,type:a.componentType,normalized:!!a.normalized};cache.set(id,result);return result;
+  }
+  return {json,accessor};
+}
+function sample(channel,time,out){
+  const {times,values,kind,step}=channel, n=times.length;
+  let lo=0,hi=n-1;while(lo+1<hi){const m=(lo+hi)>>1;if(times[m]<=time)lo=m;else hi=m;}
+  if(time<=times[0]||n===1)lo=hi=0;else if(time>=times[n-1])lo=hi=n-1;
+  const dt=times[hi]-times[lo], f=dt>0?clamp((time-times[lo])/dt,0,1):0, k=out.length;
+  if(step==="CUBICSPLINE"){
+    const a=(lo*3+1)*k,b=(hi*3+1)*k,f2=f*f,f3=f2*f;
+    for(let j=0;j<k;j++)out[j]=(2*f3-3*f2+1)*values[a+j]+(f3-2*f2+f)*dt*values[a+k+j]+(-2*f3+3*f2)*values[b+j]+(f3-f2)*dt*values[b-k+j];
+    if(kind==="rotation")normalise(out);return;
+  }
+  const a=values.subarray(lo*k,(lo+1)*k),b=values.subarray(hi*k,(hi+1)*k);
+  if(lo===hi||step==="STEP"){out.set(a);return;}
+  if(kind==="rotation"){slerp(out,a,b,f);return;}
+  for(let j=0;j<k;j++)out[j]=a[j]+(b[j]-a[j])*f;
+}
+function animationData(json,get){
+  return (json.animations||[]).map((clip,i)=>{
+    let duration=0;
+    const channels=clip.channels.filter(c=>["translation","rotation","scale"].includes(c.target.path)).map(c=>{
+      const sp=clip.samplers[c.sampler], input=get(sp.input), output=get(sp.output), step=sp.interpolation||"LINEAR";
+      if(!["STEP","LINEAR","CUBICSPLINE"].includes(step)||input.k!==1||output.count!==input.count*(step==="CUBICSPLINE"?3:1)||output.k!==(c.target.path==="rotation"?4:3))throw Error("动作采样格式无效。");
+      duration=Math.max(duration,input.data[input.count-1]);return {node:c.target.node,kind:c.target.path,step,times:input.data,values:output.data};
+    });
+    return {name:clip.name||"动作 "+(i+1),channels,duration};
+  });
+}
+function program(gl,vs,fs){
+  const shader=(type,s)=>{const h=gl.createShader(type);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));return h;};
+  const v=shader(gl.VERTEX_SHADER,vs),f=shader(gl.FRAGMENT_SHADER,fs),p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;
+}
+let gl,meshProgram,groundProgram,gpu={},floorGPU={},groundVAO,limit=0;
+function initGPU(){
+  gl=canvas.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"high-performance"});
+  if(!gl)throw Error("此浏览器未启用 WebGL 2。请用支持硬件加速的 Edge 或 Chrome 打开。");
+  limit=Math.min(128,Math.floor((gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)-20)/4));
+  meshProgram=program(gl,`#version 300 es
+precision highp float; precision highp int;
+layout(location=0)in vec3 pos; layout(location=1)in vec3 norm; layout(location=2)in vec4 color;
+layout(location=3)in uvec4 joints; layout(location=4)in vec4 weights;
+uniform mat4 vp,model,bones[${limit}]; uniform bool skinned; uniform vec4 tint;
+out vec3 n;out vec4 base;
+void main(){mat4 m=model;if(skinned)m=weights.x*bones[int(joints.x)]+weights.y*bones[int(joints.y)]+weights.z*bones[int(joints.z)]+weights.w*bones[int(joints.w)];
+ mat3 lin=mat3(m);n=abs(determinant(lin))>.0000001?transpose(inverse(lin))*norm:lin*norm;
+ base=color*tint;gl_Position=vp*m*vec4(pos,1.);}`,`#version 300 es
+precision highp float;in vec3 n;in vec4 base;uniform vec3 key;out vec4 pixel;
+vec3 srgb(vec3 c){c=max(c,vec3(0));return mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,greaterThan(c,vec3(.0031308)));}
+void main(){vec3 normal=normalize(n);float sky=.5+.5*normal.y;float light=.765+.205*max(0.,dot(normal,key))+.084*sky;
+ pixel=vec4(clamp(srgb(base.rgb)*light+vec3(.012)*pow(max(0.,dot(normal,key)),15.),0.,1.),base.a);}`);
+  for(const k of ["vp","model","bones[0]","skinned","tint","key"])gpu[k]=gl.getUniformLocation(meshProgram,k);
+  groundProgram=program(gl,`#version 300 es
+precision highp float;layout(location=0)in vec2 xz;uniform mat4 vp;uniform vec3 center;uniform float span;out vec2 p;void main(){p=xz;gl_Position=vp*vec4(center+vec3(xz.x*span,0,xz.y*span),1.);}`,`#version 300 es
+precision highp float;in vec2 p;out vec4 pixel;void main(){float r=length(p);float shadow=.13*exp(-dot(p,p)*9.);float ring=.08*(1.-smoothstep(.003,.013,abs(r-.82)));pixel=vec4(.34,.30,.42,shadow+ring);}`);
+  for(const k of ["vp","center","span"])floorGPU[k]=gl.getUniformLocation(groundProgram,k);
+  groundVAO=gl.createVertexArray();gl.bindVertexArray(groundVAO);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+  gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.clearColor(.937,.933,.922,1);
+}
+function newBox(){return [Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];}
+function expand(box,x,y,z){box[0]=Math.min(box[0],x);box[1]=Math.min(box[1],y);box[2]=Math.min(box[2],z);box[3]=Math.max(box[3],x);box[4]=Math.max(box[4],y);box[5]=Math.max(box[5],z);}
+function build(buffer){
+  const {json,accessor:get}=readGLB(buffer);
+  const nodes=(json.nodes||[]).map(source=>{
+    const base={translation:source.translation||[0,0,0],rotation:source.rotation||[0,0,0,1],scale:source.scale||[1,1,1]};
+    return {base,source,translation:Float32Array.from(base.translation),rotation:Float32Array.from(base.rotation),scale:Float32Array.from(base.scale),local:identity(),world:identity(),parent:-1};
+  });
+  for(const [i,node] of nodes.entries())for(const child of node.source.children||[]){
+    if(!nodes[child]||nodes[child].parent!==-1)throw Error("角色骨骼层级无效。");nodes[child].parent=i;
+  }
+  const order=[],active=new Set(),visiting=new Set();
+  function walk(i,scene){if(!nodes[i]||visiting.has(i))throw Error("模型的节点层级无效。");visiting.add(i);if(scene)active.add(i);else order.push(i);
+    for(const c of nodes[i].source.children||[])walk(c,scene);visiting.delete(i);}
+  const roots=nodes.flatMap((n,i)=>n.parent===-1?[i]:[]);
+  for(const i of roots)walk(i,false);if(order.length!==nodes.length)throw Error("模型的节点层级无效。");
+  for(const i of json.scenes?.[json.scene??0]?.nodes||roots)walk(i,true);
+  const skins=(json.skins||[]).map(s=>{
+    if(!s.joints.length||s.joints.length>limit||s.joints.some(i=>!nodes[i]))throw Error("此设备无法显示该骨架的关节数量。");
+    const inverse=s.inverseBindMatrices==null?null:get(s.inverseBindMatrices);
+    if(inverse&&(inverse.k!==16||inverse.count!==s.joints.length))throw Error("骨骼绑定矩阵与关节数不符。");
+    const palette=new Float32Array(s.joints.length*16);
+    return {joints:s.joints,bind:s.joints.map((_,i)=>inverse?inverse.data.subarray(i*16,i*16+16):identity()),
+      palette,matrices:s.joints.map((_,i)=>palette.subarray(i*16,i*16+16)),bounds:s.joints.map(newBox)};
+  });
+  const clips=animationData(json,get), batches=[],buffers=[],vaos=[],uploaded=new Map(), staticBounds=[];
+  function upload(key,target,data){
+    if(uploaded.has(key))return uploaded.get(key);
+    const b=gl.createBuffer();buffers.push(b);gl.bindBuffer(target,b);gl.bufferData(target,data,gl.STATIC_DRAW);uploaded.set(key,b);return b;
+  }
+  const dispose=()=>{for(const v of vaos)gl.deleteVertexArray(v);for(const b of buffers)gl.deleteBuffer(b);};
+  let triangles=0;
+  try{
+    for(const nodeIndex of active){const node=nodes[nodeIndex];if(node.source.mesh==null)continue;
+      const skin=node.source.skin==null?null:skins[node.source.skin];
+      for(const prim of json.meshes[node.source.mesh].primitives){
+        if((prim.mode??4)!==4)throw Error("角色查看器只显示三角面网格。");
+        const a=prim.attributes,p=get(a.POSITION);
+        if(p.k!==3)throw Error("网格缺少顶点位置。");
+        const joints=skin?get(a.JOINTS_0):null,weights=skin?get(a.WEIGHTS_0):null;
+        if(skin&&(![5121,5123].includes(joints.type)||joints.k!==4||weights.k!==4||joints.count!==p.count||weights.count!==p.count))throw Error("此角色的蒙皮权重无效。");
+        const vao=gl.createVertexArray();vaos.push(vao);gl.bindVertexArray(vao);
+        for(const [location,key] of ["POSITION","NORMAL","COLOR_0","JOINTS_0","WEIGHTS_0"].entries()){
+          if(a[key]==null)continue;const attr=get(a[key]);
+          if(attr.count!==p.count)throw Error("网格属性数量不同。");
+          gl.bindBuffer(gl.ARRAY_BUFFER,upload("a"+a[key],gl.ARRAY_BUFFER,attr.data));gl.enableVertexAttribArray(location);
+          if(location===3)gl.vertexAttribIPointer(location,attr.k,attr.type,0,0);else gl.vertexAttribPointer(location,attr.k,attr.type,attr.normalized,0,0);
+        }
+        let count=p.count,indexType=0;
+        if(prim.indices!=null){const ind=get(prim.indices);
+          if(ind.k!==1||![5121,5123,5125].includes(ind.type))throw Error("三角面索引格式无效。");
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,upload("i"+prim.indices,gl.ELEMENT_ARRAY_BUFFER,ind.data));count=ind.count;indexType=ind.type;}
+        if(count%3!==0)throw Error("索引未组成三角面。");
+        const box=newBox();if(!skin)staticBounds.push({box,node});
+        for(let v=0;v<p.count;v++){
+          const k=v*3,x=p.data[k],y=p.data[k+1],z=p.data[k+2];
+          if(!skin){expand(box,x,y,z);continue;}
+          for(let j=0;j<4;j++){const index=joints.data[4*v+j];if(index>=skin.joints.length)throw Error("顶点引用了不存在的骨骼。");if(weights.data[4*v+j]>0)expand(skin.bounds[index],x,y,z);}
+        }
+        const material=json.materials?.[prim.material]?.pbrMetallicRoughness;
+        batches.push({vao,count,indexType,node,skin,color:a.COLOR_0!=null,normal:a.NORMAL!=null,tint:material?.baseColorFactor||[1,1,1,1]});triangles+=count/3;
+      }
+    }
+    if(!batches.length)throw Error("这个文件里没有可显示的三角面。");
+    gl.bindVertexArray(null);
+    const model={nodes,order,skins,clips,batches,triangles,dispose,staticBounds};
+    model.bounds=clipBounds(model,clips[0]);pose(model,clips[0],0);return model;
+  }catch(error){gl.bindVertexArray(null);dispose();throw error;}
+}
+function pose(model,clip,t){
+  for(const n of model.nodes)for(const k of ["translation","rotation","scale"])n[k].set(n.base[k]);
+  if(clip)for(const c of clip.channels){const node=model.nodes[c.node];if(!node)throw Error("动作引用了不存在的节点。");sample(c,t,node[c.kind]);}
+  for(const i of model.order){
+    const n=model.nodes[i];if(n.source.matrix)n.local.set(n.source.matrix);else trs(n.local,n.translation,n.rotation,n.scale);
+    if(n.parent===-1)n.world.set(n.local);else multiply(n.world,model.nodes[n.parent].world,n.local);
+  }
+  for(const s of model.skins)for(let j=0;j<s.joints.length;j++)multiply(s.matrices[j],model.nodes[s.joints[j]].world,s.bind[j]);
+}
+function clipBounds(model,clip){
+  const result=newBox();
+  const add=(b,m)=>{if(!Number.isFinite(b[0]))return;
+    for(let i=0;i<8;i++){const x=b[i&1?3:0],y=b[i&2?4:1],z=b[i&4?5:2];
+      expand(result,m[0]*x+m[4]*y+m[8]*z+m[12],m[1]*x+m[5]*y+m[9]*z+m[13],m[2]*x+m[6]*y+m[10]*z+m[14]);}};
+  const samples=clip?.duration?35:1;
+  for(let i=0;i<samples;i++){
+    pose(model,clip,samples===1?0:clip.duration*i/(samples-1));
+    for(const s of model.skins)for(let j=0;j<s.joints.length;j++)add(s.bounds[j],s.matrices[j]);
+    for(const part of model.staticBounds)add(part.box,part.node.world);
+  }
+  if(result.some(v=>!Number.isFinite(v)))throw Error("模型的顶点范围不可用。");
+  return result;
+}
+let current=null,activeName="",clipIndex=0,progress=0,playing=false,loop=true;
+let yaw=0,pitch=.10,zoom=1,ticket=0,controller=null,raf=0,last=0;
+function clock(){const clip=current?.clips[clipIndex], duration=clip?.duration||0;
+  $("time").textContent=progress.toFixed(2)+" / "+duration.toFixed(2)+" 秒";$("track").value=String(progress);
+  $("play").innerHTML=playing?pauseGlyph:playGlyph;$("play").setAttribute("aria-label",playing?"暂停":"播放");}
+function requestDraw(){if(gl&&!raf)raf=requestAnimationFrame(draw);}
+function draw(now){
+  raf=0;if(!current||!gl)return;
+  const clip=current.clips[clipIndex],b=current.bounds;
+  if(playing&&clip&&last){progress+=Math.min(.1,(now-last)/1000);if(progress>=clip.duration){if(loop&&clip.duration>0)progress%=clip.duration;else{progress=clip.duration;playing=false;}}}last=now;
+  pose(current,clip,progress);
+  const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const center=[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2],dx=b[3]-b[0],dy=b[4]-b[1],dz=b[5]-b[2];
+  const aspect=w/h,usableH=.80, usableW=.87;
+  const st=Math.sin(yaw),ct=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch),radius=Math.max(.01,Math.hypot(dx,dy,dz));
+  const span=Math.max(.01,dy/(2*usableH),Math.hypot(dx,dz)/(2*usableW*aspect))/zoom;
+  const right=[ct,0,-st],up=[-st*sp,cp,-ct*sp],dir=[st*cp,sp,ct*cp],vp=new Float32Array(16);
+  for(const [r,axis,scale] of [[0,right,1/(span*aspect)],[1,up,1/span],[2,dir,-1/(2*radius)]]){
+    for(let k=0;k<3;k++)vp[k*4+r]=axis[k]*scale;
+    vp[12+r]=-scale*(axis[0]*center[0]+axis[1]*center[1]+axis[2]*center[2]);
+  }vp[15]=1;
+  gl.useProgram(groundProgram);gl.uniformMatrix4fv(floorGPU.vp,false,vp);gl.uniform3f(floorGPU.center,center[0],b[1]-.015*radius,center[2]);gl.uniform1f(floorGPU.span,Math.max(dx,dz,dy*.65)*.72);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.bindVertexArray(groundVAO);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.depthMask(true);gl.disable(gl.BLEND);
+  gl.useProgram(meshProgram);gl.uniformMatrix4fv(gpu.vp,false,vp);
+  const key=[-.48*ct+.52*st,.70,.48*st+.52*ct],len=Math.hypot(...key);gl.uniform3f(gpu.key,key[0]/len,key[1]/len,key[2]/len);
+  let prevSkin=null;
+  for(const batch of current.batches){
+    gl.bindVertexArray(batch.vao);if(!batch.color)gl.vertexAttrib4f(2,1,1,1,1);if(!batch.normal)gl.vertexAttrib3f(1,0,1,0);
+    gl.uniform4fv(gpu.tint,batch.tint);gl.uniform1i(gpu.skinned,!!batch.skin);gl.uniformMatrix4fv(gpu.model,false,batch.node.world);
+    if(batch.skin&&batch.skin!==prevSkin){gl.uniformMatrix4fv(gpu["bones[0]"],false,batch.skin.palette);prevSkin=batch.skin;}
+    if(batch.indexType)gl.drawElements(gl.TRIANGLES,batch.count,batch.indexType,0);else gl.drawArrays(gl.TRIANGLES,0,batch.count);
+  }gl.bindVertexArray(null);
+  $("time").textContent=progress.toFixed(2)+" / "+(clip?.duration||0).toFixed(2)+" 秒";$("track").value=String(progress);
+  if(playing)requestDraw();else clock();
+}
+function resetView(angle=0){yaw=angle*Math.PI/180;pitch=.10;zoom=1;markAngle(angle);requestDraw();}
+function markAngle(value){for(const btn of document.querySelectorAll("[data-angle]"))btn.setAttribute("aria-pressed",String(Number(btn.dataset.angle)===value));}
+function setClip(index,autoplay){
+  clipIndex=index;const clip=current.clips[index];progress=0;last=0;playing=Boolean(autoplay&&clip?.duration);
+  if(clip)current.bounds=clipBounds(current,clip);
+  $("play").disabled=$("track").disabled=!clip?.duration;$("track").max=String(clip?.duration||1);clock();requestDraw();
+}
+function populate(select,items,selected){select.replaceChildren();for(const [value,label] of items)select.add(new Option(label,value));if(selected!=null)select.value=selected;}
+function listRoles(selected){const available=new Set(online?ROLES:["狼人"]);for(const name of local.keys())available.add(name);populate($("roles"),[...available].map(n=>[n,n]),selected);}
+async function example(){
+  const encoded=$("example").textContent.trim();if(!encoded)throw Error("点击「打开 GLB」，选择角色模型。");
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+async function load(name){
+  const turn=++ticket;controller?.abort();controller=new AbortController();notice.textContent="正在载入模型…";
+  try{
+    let buffer;if(local.has(name))buffer=await local.get(name).arrayBuffer();
+    else if(online){try{const res=await fetch(encodeURIComponent(name)+".glb",{signal:controller.signal});if(!res.ok)throw Error("无法打开 "+name+".glb，请选择本地文件。");buffer=await res.arrayBuffer();}
+      catch(error){if(name!=="狼人"||error.name==="AbortError")throw error;buffer=await example();}}
+    else buffer=await example();
+    if(turn!==ticket)return;const model=build(buffer);const old=current;current=model;old?.dispose();activeName=name;
+    $("name").textContent=name;$("faces").textContent=new Intl.NumberFormat("zh-CN").format(model.triangles);$("bones").textContent=new Set(model.skins.flatMap(s=>s.joints)).size;
+    populate($("clips"),model.clips.length?model.clips.map((c,i)=>[String(i),c.name]):[["","静态模型"]],"0");$("clips").disabled=model.clips.length<2;
+    notice.textContent="";status.textContent=online?"可将其他 GLB 拖入模型区域。":"打开或拖入一个或多个 GLB，即可切换本地角色。";
+    resetView();setClip(0,!matchMedia("(prefers-reduced-motion: reduce)").matches);listRoles(name);
+  }catch(error){
+    if(turn!==ticket||error.name==="AbortError")return;const msg=error.message||"模型无法打开。";
+    if(current){notice.textContent="";status.textContent=msg;listRoles(activeName);}else notice.textContent=msg;
+  }
+}
+function files(items){const glbs=Array.from(items).filter(f=>/\.glb$/i.test(f.name));if(!glbs.length){status.textContent="请选择 .glb 格式的角色模型。";return;}
+  for(const f of glbs)local.set(f.name.replace(/\.glb$/i,""),f);
+  const first=glbs[0].name.replace(/\.glb$/i,"");listRoles(first);load(first);}
+$("open").addEventListener("change",e=>{files(e.target.files);e.target.value="";});
+$("roles").addEventListener("change",e=>load(e.target.value));$("clips").addEventListener("change",e=>setClip(Number(e.target.value),playing));
+$("play").addEventListener("click",()=>{if(!current?.clips[clipIndex]?.duration)return;if(progress>=current.clips[clipIndex].duration)progress=0;playing=!playing;last=0;clock();requestDraw();});
+$("loop").addEventListener("click",()=>{loop=!loop;$("loop").setAttribute("aria-pressed",String(loop));});
+$("track").addEventListener("input",e=>{progress=Number(e.target.value);playing=false;last=0;clock();requestDraw();});
+for(const b of document.querySelectorAll("[data-angle]"))b.addEventListener("click",()=>resetView(Number(b.dataset.angle)));
+for(const t of ["dragenter","dragover"])document.addEventListener(t,e=>{e.preventDefault();$("stage").classList.add("dragging");});
+document.addEventListener("dragleave",e=>{if(!e.relatedTarget)$("stage").classList.remove("dragging");});
+document.addEventListener("drop",e=>{e.preventDefault();$("stage").classList.remove("dragging");files(e.dataTransfer.files);});
+const pointers=new Map();const distance=()=>{const [a,b]=pointers.values();return a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):0;};
+canvas.addEventListener("pointerdown",e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);});
+canvas.addEventListener("pointermove",e=>{const old=pointers.get(e.pointerId);if(!old)return;const former=distance();pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pointers.size===1){yaw-=(e.clientX-old[0])*.009;pitch=clamp(pitch+(e.clientY-old[1])*.008,-1.2,1.2);markAngle(null);}
+  else if(former>0)zoom=clamp(zoom*distance()/former,.5,3.2);requestDraw();});
+for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,e=>pointers.delete(e.pointerId));
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.0014),.5,3.2);requestDraw();},{passive:false});
+canvas.addEventListener("keydown",e=>{const k=e.key;if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","=","-","0"," "].includes(k))return;e.preventDefault();
+  if(k==="0"){resetView();return;}if(k===" "){$("play").click();return;}
+  if(k==="ArrowLeft")yaw-=.16;if(k==="ArrowRight")yaw+=.16;if(k==="ArrowUp")pitch=clamp(pitch+.13,-1.2,1.2);if(k==="ArrowDown")pitch=clamp(pitch-.13,-1.2,1.2);
+  if(k==="+"||k==="=")zoom=clamp(zoom*1.15,.5,3.2);if(k==="-")zoom=clamp(zoom/1.15,.5,3.2);markAngle(null);requestDraw();});
+new ResizeObserver(requestDraw).observe(canvas);document.addEventListener("visibilitychange",()=>{last=0;});
+canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();if(raf)cancelAnimationFrame(raf);raf=0;playing=false;notice.textContent="图形环境已暂停，正在恢复…";});
+canvas.addEventListener("webglcontextrestored",()=>{try{current=null;initGPU();load(activeName||"狼人");}catch(e){notice.textContent=e.message;}});
+clock();listRoles("狼人");try{initGPU();load("狼人");}catch(e){notice.textContent=e.message;}
+</script>
+</body></html>

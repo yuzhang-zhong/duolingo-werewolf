@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" role="img">
+  <title>推开木窗，晨光和飞鸟掠过窗台</title>
+  <style>
+    @keyframes rise{0%{transform-origin:158px 38px;transform:translate(-24px,56px);}27%{transform-origin:158px 38px;transform:translate(-19px,49px);}49%{transform-origin:158px 38px;transform:translate(-10px,16px);}68%{transform-origin:158px 38px;transform:translate(2px,-5px);}82%{transform-origin:158px 38px;transform:translateY(2px);}100%{transform-origin:158px 38px;transform:none;}}
+    @keyframes dawnView{0%{transform-origin:155px 72px;transform:translateY(11px) scale(1.18);}33%{transform-origin:155px 72px;transform:translateY(11px) scale(1.18);}66%{transform-origin:155px 72px;transform:translateY(-3px) scale(.99);}88%{transform-origin:155px 72px;transform:none;}100%{transform-origin:155px 72px;transform:none;}}
+    @keyframes shutterL{0%{transform-origin:23px 62px;transform:scaleX(1.09);}13%{transform-origin:23px 62px;transform:scaleX(1.09);}21%{transform-origin:23px 62px;transform:scaleX(1.13);}44%{transform-origin:23px 62px;transform:scaleX(-.13);}56%{transform-origin:23px 62px;transform:scaleX(.16);}72%{transform-origin:23px 62px;transform:scaleX(.07);}100%{transform-origin:23px 62px;transform:scaleX(.07);}}
+    @keyframes shutterR{0%{transform-origin:297px 62px;transform:scaleX(1.09);}15%{transform-origin:297px 62px;transform:scaleX(1.09);}22%{transform-origin:297px 62px;transform:scaleX(1.13);}47%{transform-origin:297px 62px;transform:scaleX(-.13);}59%{transform-origin:297px 62px;transform:scaleX(.16);}75%{transform-origin:297px 62px;transform:scaleX(.07);}100%{transform-origin:297px 62px;transform:scaleX(.07);}}
+    @keyframes firstBird{0%{transform-origin:160px 62px;transform:translate(-104px,50px) scale(.15);opacity:0;}34%{transform-origin:160px 62px;transform:translate(-104px,50px) scale(.15);opacity:0;}48%{transform-origin:160px 62px;transform:translate(-58px,22px) scale(.45);opacity:1;}67%{transform-origin:160px 62px;transform:translate(-4px,-6px) scale(.98);opacity:1;}85%{transform-origin:160px 62px;transform:translate(70px,-26px) scale(1.72);opacity:1;}100%{transform-origin:160px 62px;transform:translate(181px,-39px) scale(2.18);opacity:0;}}
+    @keyframes wing{0%{transform-origin:155px 58px;transform:scaleY(.75);}45%{transform-origin:155px 58px;transform:scaleY(.95);}54%{transform-origin:155px 58px;transform:scaleY(-.55);}63%{transform-origin:155px 58px;transform:scaleY(1);}72%{transform-origin:155px 58px;transform:scaleY(-.62);}82%{transform-origin:155px 58px;transform:scaleY(.95);}94%{transform-origin:155px 58px;transform:scaleY(-.6);}100%{transform-origin:155px 58px;transform:none;}}
+    @keyframes flock{0%{transform-origin:217px 42px;transform:translate(-109px,31px) scale(.23);opacity:0;}45%{transform-origin:217px 42px;transform:translate(-109px,31px) scale(.23);opacity:0;}55%{transform-origin:217px 42px;transform:translate(-83px,19px) scale(.54);opacity:1;}82%{transform-origin:217px 42px;transform:translate(6px,-5px);opacity:1;}100%{transform-origin:217px 42px;transform:none;opacity:1;}}
+    @keyframes rays{0%{transform-origin:157px 40px;transform:scale(.45);opacity:0;}36%{transform-origin:157px 40px;transform:scale(.45);opacity:0;}66%{transform-origin:157px 40px;transform:scale(1.12);opacity:1;}100%{transform-origin:157px 40px;transform:none;opacity:1;}}
+    @keyframes leak{0%{transform-origin:160px 62px;transform:scaleX(.1);opacity:0.3;}15%{transform-origin:160px 62px;transform:scaleX(.4);opacity:1;}23%{transform-origin:160px 62px;transform:scaleX(1.4);opacity:1;}39%{transform-origin:160px 62px;transform:scaleX(4);opacity:0;}100%{transform-origin:160px 62px;transform:none;opacity:0;}}
+    @media (prefers-reduced-motion:no-preference){
+      .rise{animation:rise 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .dawnView{animation:dawnView 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .shutterL{animation:shutterL 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .shutterR{animation:shutterR 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .firstBird{animation:firstBird 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .wing{animation:wing 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .flock{animation:flock 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .rays{animation:rays 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .leak{animation:leak 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+    }
+  </style>
+  <defs><g id="open-shutter"><rect x="22" y="-8" width="127" height="132" rx="4" fill="#4F637F"/><path fill="#607F97" d="M32-3h108v122H32z"/><g fill="none" stroke="#425773" stroke-width="7" stroke-linecap="round"><path d="M41 10h87m-87 17h87m-87 17h87m-87 17h87m-87 17h87m-87 17h87m-87 17h87"/></g><rect x="124" y="65" width="8" height="24" rx="4" fill="#CFA66F"/></g></defs>
+ <g class="dawnView"><rect width="320" height="120" fill="#FFE1A3"/><path fill="#FFF0C8" d="M0 63q78-14 153-5t167-15v77H0Z"/>
+ <g class="rays" stroke="#F6A23C" stroke-linecap="round" stroke-width="4.5"><path d="M156 8v6m-28 0 4 6m-17 13 7 2m54-20-4 6m19 11-6 3"/></g>
+ <g class="rise"><circle cx="157" cy="42" r="21" fill="#FFB736"/><path d="M145 41q3-4 6-2m10 0q3-2 6 1m-14 7q4 4 8-1" stroke="#8B5B4D" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+ <g fill="#FFF8E9"><path d="M30 32q0-5 8-5 3-8 11-6 6-7 13 0 7-1 10 6 10 0 11 4 0 4-7 4H37q-7 0-7-3Z"/><path d="M245 34q2-5 9-4 5-10 15-4 7-4 12 3 12-1 12 5 0 3-8 4h-32q-8 0-8-4Z"/></g>
+ <path fill="#9AD1B7" d="M0 80q39-27 77-15 34 9 67 4 46-10 75-4 47 9 101-12v67H0Z"/>
+ <path fill="#519B93" d="M0 91q56-17 82-7t73 2q57-13 98-5t67-3v42H0Z"/>
+ <g fill="#FFDCAB"><rect x="26" y="72" width="42" height="33" rx="3"/><rect x="244" y="68" width="48" height="35" rx="3"/><rect x="197" y="76" width="29" height="20" rx="2"/></g>
+ <g fill="#E37C6D"><path d="m21 72 18-18q4-4 9-4h6q4 0 7 5l12 17q2 4-3 4H24q-6 0-3-4Z"/><path d="m237 69 18-19q3-5 9-5h8q5 0 8 4l16 21q3 4-2 4h-53q-6 0-4-5Z"/><path d="m193 76 11-13q3-3 7-2l18 15q3 3-3 4h-30q-6 0-3-4Z"/></g>
+ <g fill="#ABE3DB"><rect x="34" y="82" width="9" height="12" rx="3"/><rect x="253" y="80" width="9" height="12" rx="3"/><rect x="269" y="80" width="9" height="12" rx="3"/><rect x="203" y="84" width="6" height="7" rx="2"/></g>
+ <path fill="#6DB398" d="M0 99q64-10 109 1 32 7 79-2 58-12 132 2v20H0Z"/><path fill="#F5D396" d="M164 94q-18 7-9 9l13 3q11 3-2 8l-15 6h-28l31-10-10-3q-13-5 11-13Z"/></g>
+ <g class="flock" fill="none" stroke="#59668B" stroke-linecap="round"><path d="M204 41q7-2 10 5 2-7 9-8" stroke-width="3.3"/><path d="M228 33q4-1 6 4 1-5 6-6" stroke-width="2.5"/></g>
+ <g fill="#996E66"><rect x="0" y="0" width="24" height="120"/><rect x="296" y="0" width="24" height="120"/></g>
+ <g class="shutterL" transform="translate(23 0) scale(.07 1) translate(-23 0)"><use href="#open-shutter"/></g>
+ <g class="shutterR" transform="translate(297 0) scale(.07 1) translate(-297 0)"><use href="#open-shutter" transform="translate(320 0) scale(-1 1)"/></g>
+ <g class="leak" opacity="0"><path fill="#FFEDAA" d="M158-1h4l4 120h-11Z"/></g>
+ <path fill="#C08B71" d="M0 110h320v10H0Z"/><path fill="#EDBC87" d="M0 107h320v5H0Z"/>
+ <g class="firstBird" opacity="0"><path d="M141 59q7 2 14-3 9-6 15-5 7 1 7 8l-8 3q-3 8-14 8-7-1-11-4l-9 3 3-7-4-5Z" fill="#59648B"/><path class="wing" d="M156 59q-9-18-20-22 12-6 27 7l6 10Z" fill="#393F70"/><path d="m176 56 7 3-7 2Z" fill="#EFA453"/></g>
+</svg>

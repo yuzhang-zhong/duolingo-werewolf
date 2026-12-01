@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" role="img">
+  <title>把空白票对折，松手投入匿名票箱</title>
+  <style>
+    @keyframes overhead{0%{transform-origin:138px 66px;transform:none;opacity:1;}27%{transform-origin:138px 66px;transform:scale(1.05);opacity:1;}43%{transform-origin:138px 66px;transform:translate(-23px,9px) scale(1.29);opacity:1;}46%{transform-origin:138px 66px;transform:translate(-37px,19px) scale(1.46);opacity:0;}100%{transform-origin:138px 66px;transform:none;opacity:0;}}
+    @keyframes foldTop{0%{transform-origin:160px 58px;transform:none;}12%{transform-origin:160px 58px;transform:scaleY(.95);}23%{transform-origin:160px 58px;transform:scaleY(.04);}35%{transform-origin:160px 58px;transform:scaleY(-1.02);}43%{transform-origin:160px 58px;transform:scaleY(-1);}100%{transform-origin:160px 58px;transform:scaleY(-1);}}
+    @keyframes finger{0%{transform-origin:144px 47px;transform:translate(-68px,-34px) rotate(-14deg);}10%{transform-origin:144px 47px;transform:translate(-6px,-11px);}20%{transform-origin:144px 47px;transform:translateY(4px) rotate(5deg);}34%{transform-origin:144px 47px;transform:translate(9px,23px) rotate(4deg);}47%{transform-origin:144px 47px;transform:translate(16px,11px);}100%{transform-origin:144px 47px;transform:translate(16px,11px);}}
+    @keyframes baseHand{0%{transform-origin:109px 76px;transform:translate(-60px,9px);}13%{transform-origin:109px 76px;transform:none;}36%{transform-origin:109px 76px;transform:translate(3px,-2px);}100%{transform-origin:109px 76px;transform:none;}}
+    @keyframes box{0%{transform-origin:193px 104px;transform:translate(158px,12px) rotate(8deg);}36%{transform-origin:193px 104px;transform:translate(158px,12px) rotate(8deg);}53%{transform-origin:193px 104px;transform:translate(-5px,1px) rotate(-2deg);}65%{transform-origin:193px 104px;transform:none;}74%{transform-origin:193px 104px;transform:none;}80%{transform-origin:193px 104px;transform:translateY(2px) scale(1.09,.90);}88%{transform-origin:193px 104px;transform:translateY(-2px) scale(.97,1.05);}100%{transform-origin:193px 104px;transform:none;}}
+    @keyframes release{0%{transform-origin:138px 35px;transform:translate(-92px,-22px);}35%{transform-origin:138px 35px;transform:translate(-92px,-22px);}47%{transform-origin:138px 35px;transform:translate(1px,2px) rotate(-4deg);}57%{transform-origin:138px 35px;transform:translate(24px,-5px) rotate(2deg);}64%{transform-origin:138px 35px;transform:translate(25px,-8px) rotate(-5deg);}84%{transform-origin:138px 35px;transform:translate(-92px,-31px) rotate(-20deg);}100%{transform-origin:138px 35px;transform:translate(-94px,-32px) rotate(-20deg);}}
+    @keyframes ticket{0%{transform-origin:191px 48px;transform:translate(-138px,-12px) rotate(-24deg);opacity:0;}33%{transform-origin:191px 48px;transform:translate(-138px,-12px) rotate(-24deg);opacity:0;}44%{transform-origin:191px 48px;transform:translate(-77px,-8px) rotate(-18deg);opacity:1;}57%{transform-origin:191px 48px;transform:translate(-27px,-23px) rotate(12deg);opacity:1;}66%{transform-origin:191px 48px;transform:translate(-7px,-16px) rotate(-7deg);opacity:1;}79%{transform-origin:191px 48px;transform:translateY(39px) rotate(5deg);opacity:1;}87%{transform-origin:191px 48px;transform:translateY(76px);opacity:1;}100%{transform-origin:191px 48px;transform:translateY(76px);opacity:1;}}
+    @keyframes recoil{0%{transform-origin:194px 100px;transform:none;}72%{transform-origin:194px 100px;transform:none;}80%{transform-origin:194px 100px;transform:translateY(2px) scale(1.08,.90);}90%{transform-origin:194px 100px;transform:translateY(-2px) scale(.98,1.035);}100%{transform-origin:194px 100px;transform:none;}}
+    @keyframes pop{0%{transform-origin:194px 59px;transform:scale(.3);opacity:0;}73%{transform-origin:194px 59px;transform:scale(.3);opacity:0;}82%{transform-origin:194px 59px;transform:scale(.97);opacity:1;}95%{transform-origin:194px 59px;transform:scale(1.28);opacity:0;}100%{transform-origin:194px 59px;transform:none;opacity:0;}}
+    @media (prefers-reduced-motion:no-preference){
+      .overhead{animation:overhead 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .foldTop{animation:foldTop 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .finger{animation:finger 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .baseHand{animation:baseHand 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .box{animation:box 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .release{animation:release 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .ticket{animation:ticket 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .recoil{animation:recoil 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+      .pop{animation:pop 2700ms cubic-bezier(.35,.04,.34,1) 1;}
+    }
+  </style>
+  <defs><clipPath id="slot-edge"><path d="M0-15h320v78H0Z"/></clipPath><g id="mitt"><path fill="#AF6857" d="M-25 21 39 18l33 6 21 4q11 2 10 8-1 6-12 5l-16-1 17 7q8 4 5 9-3 5-10 2L63 49l4 6q3 6-2 8-6 2-12-4L34 46-25 48Z"/><path fill="#8B7AD2" d="M-60 10 36 17l-5 33-91 9Z"/><path d="m28 16 10 1-5 34-10 1Z" fill="#AB9AE9"/></g>
+ <g id="folded"><rect x="161" y="30" width="59" height="31" rx="3.4" fill="#DFA66A"/><rect x="161" y="27" width="59" height="30" rx="3.4" fill="#FFF4D6"/><path fill="#EAC28B" d="m162 29 28 20 29-20-26 14q-3 2-6 0Z"/></g></defs>
+ <rect width="320" height="120" fill="#FFD7C3"/><path fill="#F0BDAE" d="M0 96q55-9 99-3t84 3q74-11 137-4v28H0Z"/><ellipse cx="194" cy="106" rx="82" ry="5" fill="#D7A196"/>
+ <g class="box"><rect x="130" y="50" width="127" height="51" rx="11" fill="#344868"/><rect x="124" y="47" width="138" height="19" rx="8" fill="#85CAC3"/><rect x="155" y="55" width="75" height="6.5" rx="3.2" fill="#233A57"/></g>
+ <g clip-path="url(#slot-edge)"><g class="ticket" transform="translate(0 76)"><use href="#folded"/></g></g>
+ <g class="box"><path d="M124 61h138q-1 8-8 8h-8l-2 24q-1 11-13 11h-74q-12 0-14-11l-2-24h-10q-6-1-7-8Z" fill="#3B5679"/><path d="M147 69h95l-2 23q-1 8-11 8h-71q-8 0-9-8Z" fill="#5B89A6"/><path d="M124 61h138q-1 6-8 6H132q-7 0-8-6Z" fill="#73B8B7"/><circle cx="194" cy="85" r="12" fill="#BFE4CC"/><path d="m188 85 4 4 9-10" fill="none" stroke="#386C77" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g class="release" transform="translate(-94 -32) rotate(-20 138 35)"><g transform="translate(42 -8)"><use href="#mitt"/></g></g>
+ <g class="pop" opacity="0" stroke="#F49B4D" stroke-width="4" stroke-linecap="round" fill="none"><path d="m148 50-8-5m14-4-4-8m86 16 8-5m-13-3 2-8"/></g>
+ <g class="overhead" opacity="0"><rect width="320" height="120" fill="#FFC5A7"/><ellipse cx="157" cy="99" rx="72" ry="7" fill="#EAA58F"/><g transform="rotate(-5 160 58)">
+   <rect x="110" y="56" width="100" height="42" rx="4" fill="#DB9D65"/><rect x="110" y="54" width="100" height="41" rx="4" fill="#FFE3A7"/>
+   <g class="foldTop"><rect x="110" y="15" width="100" height="43" rx="4" fill="#FFFAE8"/><path d="M114 57h92" stroke="#E2BB86" stroke-width="2.8" stroke-linecap="round"/></g></g>
+   <g class="baseHand"><g transform="translate(35 111) rotate(-24) scale(.85 -.85)"><use href="#mitt"/></g></g>
+   <g class="finger"><g transform="translate(261 -14) scale(-1.1 1.1) rotate(-12)"><use href="#mitt"/></g></g>
+ </g>
+</svg>
