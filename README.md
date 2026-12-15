@@ -9,10 +9,10 @@
 ## 游戏画面
 
 <p>
-  <img src="验收/手机大厅.png" alt="游戏大厅" width="24%">
-  <img src="验收/手机建房.png" alt="创建房间" width="24%">
-  <img src="验收/手机私牌.png" alt="查看私牌" width="24%">
-  <img src="验收/手机夜间行动.png" alt="夜间行动" width="24%">
+  <img src="验收/手机大厅.png" alt="游戏大厅" width="134">
+  <img src="验收/手机建房.png" alt="创建房间" width="134">
+  <img src="验收/手机私牌.png" alt="查看私牌" width="134">
+  <img src="验收/手机夜间行动.png" alt="夜间行动" width="134">
 </p>
 
 游戏还包含角色图鉴、两版话题库、角色卡牌、图标和动效素材，见 `assets/` 与题库文档。
