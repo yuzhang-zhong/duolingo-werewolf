@@ -23,3 +23,8 @@ This page is a setup guide. Static hosting cannot run the room server. The repos
 - [What does the room server handle?](https://yuzhang-zhong.github.io/duolingo-werewolf/#players)
 - [Can the group change the conversation?](https://yuzhang-zhong.github.io/duolingo-werewolf/#topics)
 - [How is a private opinion used in play?](https://yuzhang-zhong.github.io/duolingo-werewolf/#vote)
+
+## Interactive example
+
+- [One table. Three secrets.](https://yuzhang-zhong.github.io/duolingo-werewolf/#exhibit) Explore the game’s own role art before dealing the first private card. The last view shows how a room looks on a phone.
+- [Source for the example](https://github.com/yuzhang-zhong/duolingo-werewolf/blob/e2143588db42a6a552d41586a59d71d8c284268a/assets/card-art/png/%E7%8B%BC%E4%BA%BA.png)
