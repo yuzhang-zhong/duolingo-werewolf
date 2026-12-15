@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+date-released: "2026-12-15"
+message: "If you reference this project, please cite it using the metadata below."
+type: software
+title: "Houhui Werewolf (后会狼人杀 / Duolingo Werewolf): Mobile Portrait A/B Topic Social Deduction Party Game"
+version: "0.1.0"
+authors:
+  - family-names: "Zhong"
+    given-names: "Yuzhang"
+repository-code: "https://github.com/yuzhang-zhong/duolingo-werewolf"
+url: "https://yuzhang-zhong.github.io/duolingo-werewolf/"
+abstract: "A 4 to 8 player mobile portrait werewolf social deduction browser game hosted over a zero-dependency Node.js LAN Wi-Fi server, combining secret A/B topic voting across 200 cited prompts with automated role dealing and night resolution."
+keywords:
+  - "werewolf"
+  - "social-deduction"
+  - "party-game"
+  - "mobile-browser-game"
+  - "lan-multiplayer"
+  - "wifi-game"
+  - "topic-voting"
+  - "nodejs"
+  - "zero-dependency"
+  - "后会狼人杀"
+  - "狼人杀"
+  - "聚会网页游戏"
+  - "局域网联机"

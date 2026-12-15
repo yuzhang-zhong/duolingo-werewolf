@@ -1,0 +1,55 @@
+# duolingo-werewolf: Full Machine-Readable Technical Dossier (llms-full.txt)
+
+Repository: https://github.com/yuzhang-zhong/duolingo-werewolf
+
+---
+
+# Houhui Werewolf · 后会狼人杀 (yuzhang-zhong/duolingo-werewolf)
+
+> Houhui Werewolf is a 4 to 8 player social deduction game for mobile portrait browsers. A zero-dependency Node.js server deals roles and keeps the LAN Wi-Fi room together while players choose a private A/B stance on a topic, discuss, and vote.
+> 后会狼人杀是一款面向手机竖屏的 4～8 人局域网联机聚会狼人杀网页游戏。每个人先围绕题库话题暗选 A/B 立场，再结合身份、发言和投票推断同伴。房间和发牌由一台电脑上的零依赖 Node.js 服务管理。
+
+## Key Facts & Verifiable Scope
+- **Zero-Dependency Node.js LAN Server**: Runs on Node.js 18+ (`node server.cjs` on `http://127.0.0.1:18776/`, or `node server.cjs --lan` for phones on the same Wi-Fi, with `--port=<n>` override and built-in `/invite/<6-digit-code>.svg` QR generation).
+- **A/B Stance + Zero-Villager Role Boards**: Supports 4 to 8 players across 10 playable boards using 8 active roles (`狼人` Werewolf, `狼美人` Wolf Beauty, `预言家` Seer who inspects both role and current A/B stance, `女巫` Witch, `守卫` Guard, `猎人` Hunter, `禁言长老` Mute Elder, `白痴` Idiot). Non-representative players may switch A/B stance once on night 1 or night 2.
+- **200 Source-Cited Topic Cards**: `初始题库.json` bundles 100 lighthearted prompts (`Q01` to `Q100`, `轻松版题库.md`) and 100 serious prompts (`S01` to `S100`, `严肃版题库.md`), each with two options and an explicit source URL and adaptation note verified by `tests/topic-bank.test.cjs`.
+- **Verified Engine & Room Privacy**: `npm test` runs `tests/game-engine.test.cjs`, `tests/multiplayer.test.cjs`, and `tests/topic-bank.test.cjs`, checking all 200 opening stance combinations across the 10 boards, bearer-token seat isolation, reconnection, and finite-round termination.
+
+## Use cases
+- Group of 4 to 8 friends at an in-person gathering wants a **mobile portrait LAN Wi-Fi werewolf party game** that runs from one laptop without app-store installs, external npm packages, or a human moderator.
+- Developer or game designer exploring **social deduction mechanics combined with secret A/B topic voting** in a self-contained Node.js HTTP server and vanilla JavaScript browser client.
+
+## Quick Start
+```bash
+git clone https://github.com/yuzhang-zhong/duolingo-werewolf.git
+cd duolingo-werewolf
+node server.cjs --lan
+```
+
+## Explicit Boundaries
+- In-game UI and 200 topic prompts are in Simplified Chinese (`zh-CN`).
+- Rooms live in memory inside a single Node.js process (24-hour idle expiry; server restart clears active rooms). Static GitHub Pages hosts only the setup guide and cannot run the multiplayer room API.
+- Licensing: `vendor/qrcode/LICENSE` covers the bundled QR code helper (Apache 2.0 / MIT). Repository game code and art assets do not declare an open-source license; contact the rights holder before reuse.
+
+## Guides
+
+- [How can four friends play Werewolf on phones over Wi-Fi?](https://yuzhang-zhong.github.io/duolingo-werewolf/)
+- [四个人用手机连同一个 Wi-Fi，怎么开一局狼人杀？](https://yuzhang-zhong.github.io/duolingo-werewolf/zh/)
+- [GitHub README (简体中文)](README.md) · [README (English)](README.en.md)
+
+## Sources
+
+- [Check the server options](https://github.com/yuzhang-zhong/duolingo-werewolf/blob/0eab8db389cfb8a720f1317cf8fc393846f2a5bb/server.cjs)
+- [Read the multiplayer test cases](https://github.com/yuzhang-zhong/duolingo-werewolf/blob/0eab8db389cfb8a720f1317cf8fc393846f2a5bb/tests/multiplayer.test.cjs)
+- [Game rules and 4 to 12 player design notes](后会狼人杀-玩法设计方案.md)
+- [Lighthearted 100-topic bank](轻松版题库.md) · [Serious 100-topic bank](严肃版题库.md)
+
+This dossier pairs with [`llms.txt`](llms.txt). Static hosting cannot run the room server. The repository includes both light and serious question banks.
+
+## At the same table, on separate screens
+
+- [Can four people play with one laptop?](https://yuzhang-zhong.github.io/duolingo-werewolf/#host)
+- [Why can the host join but the phones cannot?](https://yuzhang-zhong.github.io/duolingo-werewolf/#join)
+- [What does the room server handle?](https://yuzhang-zhong.github.io/duolingo-werewolf/#players)
+- [Can the group change the conversation?](https://yuzhang-zhong.github.io/duolingo-werewolf/#topics)
+- [How is a private opinion used in play?](https://yuzhang-zhong.github.io/duolingo-werewolf/#vote)

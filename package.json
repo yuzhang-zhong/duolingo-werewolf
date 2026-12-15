@@ -1,0 +1,33 @@
+{
+  "name": "duolingo-werewolf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "4 to 8 player mobile portrait werewolf party game and social deduction browser game with secret A/B topic voting over a zero-dependency Node.js LAN Wi-Fi server.",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "start:lan": "node server.cjs --lan",
+    "test": "node --test tests/game-engine.test.cjs tests/multiplayer.test.cjs tests/topic-bank.test.cjs"
+  },
+  "repository": "github:yuzhang-zhong/duolingo-werewolf",
+  "homepage": "https://yuzhang-zhong.github.io/duolingo-werewolf/",
+  "keywords": [
+    "werewolf",
+    "social-deduction",
+    "party-game",
+    "mobile-portrait",
+    "browser-game",
+    "lan-game",
+    "wifi-multiplayer",
+    "topic-voting",
+    "ab-stance",
+    "nodejs",
+    "zero-dependency",
+    "狼人杀",
+    "聚会游戏",
+    "局域网联机",
+    "手机竖屏"
+  ]
+}
