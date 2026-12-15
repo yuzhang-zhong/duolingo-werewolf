@@ -18,11 +18,11 @@ This page is a setup guide. Static hosting cannot run the room server. The repos
 
 ## At the same table, on separate screens
 
-- [Can four people play with one laptop?](https://yuzhang-zhong.github.io/duolingo-werewolf/#host)
-- [Why can the host join but the phones cannot?](https://yuzhang-zhong.github.io/duolingo-werewolf/#join)
-- [What does the room server handle?](https://yuzhang-zhong.github.io/duolingo-werewolf/#players)
-- [Can the group change the conversation?](https://yuzhang-zhong.github.io/duolingo-werewolf/#topics)
-- [How is a private opinion used in play?](https://yuzhang-zhong.github.io/duolingo-werewolf/#vote)
+- [Can four friends play a deduction game without a host?](https://yuzhang-zhong.github.io/duolingo-werewolf/#host)
+- [Why does the room open on my laptop but fail on phones?](https://yuzhang-zhong.github.io/duolingo-werewolf/#join)
+- [Can an old laptop run a room without cloud hosting?](https://yuzhang-zhong.github.io/duolingo-werewolf/#players)
+- [Can I replace the default discussion prompts?](https://yuzhang-zhong.github.io/duolingo-werewolf/#topics)
+- [How do I run an icebreaker with a private vote?](https://yuzhang-zhong.github.io/duolingo-werewolf/#vote)
 
 ## Interactive example
 
