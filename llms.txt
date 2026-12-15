@@ -1,7 +1,16 @@
 # Houhui Werewolf
 
-> Houhui Werewolf is a 4–8 player social deduction game for mobile browsers. A Node.js server deals roles and keeps the room together while players choose a private A/B position, discuss and vote.
+> Host a 4–8 player Werewolf game over local Wi-Fi. Friends join on phones, take secret sides on A/B questions, discuss and vote. One computer runs the room server.
 > 后会狼人杀是一款 4 到 8 人的手机竖屏推理游戏。每个人先对同一道题暗选 A 或 B，再结合身份、发言和投票推断同伴。房间和发牌由一台电脑上的 Node.js 服务管理。
+
+## Getting started
+
+- [Host a Werewolf room on Wi-Fi](https://yuzhang-zhong.github.io/duolingo-werewolf/#start)
+- [English setup guide](https://github.com/yuzhang-zhong/duolingo-werewolf/blob/main/README.en.md#quick-start)
+
+On the host computer, run this in the project folder with Node.js 18 or later. Keep the terminal open and connect the phones to the same trusted network.
+
+Open the LAN address printed by the server. Create a room, then share its QR code or six-digit room code. Restarting the server clears the rooms.
 
 ## Guides
 
