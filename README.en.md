@@ -2,9 +2,9 @@
 
 **English** · [简体中文](README.md)
 
-A 4 to 8 player mobile portrait werewolf party game and social deduction browser game built around A/B topic voting: players pick stance A or B in secret, then use discussion, hidden ballots, and night abilities to identify allies and win for their side while a zero-dependency Node.js server deals roles and resolves each round.
+Play Werewolf on your phones in a group of 4 to 8 on the same Wi-Fi network. Each player picks a side in a secret A/B vote, then uses discussion, hidden ballots and night abilities to identify allies. A local Node.js server deals roles and resolves each round.
 
-[How can four friends play Werewolf on phones over Wi-Fi?](https://yuzhang-zhong.github.io/duolingo-werewolf/) · [中文开局指南](https://yuzhang-zhong.github.io/duolingo-werewolf/zh/)
+[Meet the roles](https://yuzhang-zhong.github.io/duolingo-werewolf/#exhibit) · [Host a room over Wi-Fi](https://yuzhang-zhong.github.io/duolingo-werewolf/#start) · [中文开局指南](https://yuzhang-zhong.github.io/duolingo-werewolf/zh/)
 
 [Why can the host join but the phones cannot?](https://yuzhang-zhong.github.io/duolingo-werewolf/#join) `127.0.0.1` on a phone points to the phone itself. Open the host computer's LAN IP address with the same port instead, and keep the Node.js process running. Restarting the server clears in-memory rooms.
 
