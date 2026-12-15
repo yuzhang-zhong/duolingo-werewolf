@@ -15,3 +15,11 @@
 - [Read the multiplayer test cases](https://github.com/yuzhang-zhong/duolingo-werewolf/blob/0eab8db389cfb8a720f1317cf8fc393846f2a5bb/tests/multiplayer.test.cjs)
 
 This page is a setup guide. Static hosting cannot run the room server. The repository includes both light and serious question banks.
+
+## At the same table, on separate screens
+
+- [Can four people play with one laptop?](https://yuzhang-zhong.github.io/duolingo-werewolf/#host)
+- [Why can the host join but the phones cannot?](https://yuzhang-zhong.github.io/duolingo-werewolf/#join)
+- [What does the room server handle?](https://yuzhang-zhong.github.io/duolingo-werewolf/#players)
+- [Can the group change the conversation?](https://yuzhang-zhong.github.io/duolingo-werewolf/#topics)
+- [How is a private opinion used in play?](https://yuzhang-zhong.github.io/duolingo-werewolf/#vote)

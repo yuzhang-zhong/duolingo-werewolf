@@ -4,6 +4,8 @@
 
 [四个人用手机连同一个 Wi-Fi，怎么开一局狼人杀？](https://yuzhang-zhong.github.io/duolingo-werewolf/zh/) · [English setup guide](https://yuzhang-zhong.github.io/duolingo-werewolf/)
 
+[电脑能开，手机打不开怎么办？](https://yuzhang-zhong.github.io/duolingo-werewolf/zh/#join) 手机上的 127.0.0.1 指向手机自身。改用电脑的局域网地址，保留端口，别关 Node.js。服务重启会清空房间，需要重新建房。
+
 ## 游戏画面
 
 <p>
