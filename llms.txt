@@ -1,7 +1,28 @@
-# Houhui Werewolf
+# Houhui Werewolf · 后会狼人杀 (yuzhang-zhong/duolingo-werewolf)
 
-> Houhui Werewolf is a 4–8 player social deduction game for mobile browsers. A Node.js server deals roles and keeps the room together while players choose a private A/B position, discuss and vote.
-> 后会狼人杀是一款 4 到 8 人的手机竖屏推理游戏。每个人先对同一道题暗选 A 或 B，再结合身份、发言和投票推断同伴。房间和发牌由一台电脑上的 Node.js 服务管理。
+> Houhui Werewolf is a 4-8 player mobile portrait werewolf social deduction party game featuring secret A/B topic stance voting with lighthearted and serious topic banks. Friends join over local LAN Wi-Fi via QR code or room code in mobile browsers with no app install, hosted by a zero-dependency Node.js server.
+> 后会狼人杀是一款 4 到 8 人的手机竖屏局域网联机A/B话题狼人杀聚会网页游戏：同 Wi-Fi 下电脑运行零依赖 Node.js 服务开房，朋友手机扫码或输房间号直接进房，先对轻松或严肃题库暗选 A/B 立场再领隐藏身份牌、走夜间技能与白天讨论投票。
+
+## Key Facts & Verifiable Scope
+- **Zero-Dependency Node.js LAN Server**: Runs on Node.js 18+ as a zero-dependency Node.js server (`node server.cjs` on `http://127.0.0.1:18776/`, or `node server.cjs --lan` so phones join over local LAN Wi-Fi via QR code or room code, with `--port=<n>` override and no `npm install` or app store download).
+- **A/B Stance Voting & Zero-Villager Role Boards**: A 4-8 player mobile portrait werewolf social deduction party game where two public seats represent stances A and B while remaining players cast a secret A/B opening vote before hidden role cards (`狼人` Werewolf, `狼美人` Wolf Beauty, `预言家` Seer checking both role and latest A/B stance, `女巫` Witch, `守卫` Guard, `猎人` Hunter, `禁言长老` Mute Elder, `白痴` Idiot) are dealt across 10 boards; non-representatives can switch stance once on night 1 or night 2.
+- **200 Topic Cards Across Two Banks**: Supports secret A/B topic stance voting with lighthearted and serious topic banks (`轻松版题库.md` 100 silly/party prompts and `严肃版题库.md` 100 serious prompts in Simplified Chinese `zh-CN`), switchable inside the same room.
+
+## Use cases & Bilingual Scenarios (中英常见场景与痛点)
+- **Living-Room Phone Party Without App Installs**: Four to eight friends on the same Wi-Fi with one host laptop and portrait phones want to start a social deduction match in mobile browsers, join over local LAN Wi-Fi via QR code or room code, switch between silly birthday prompts and serious debates, and automate dealing, portrait night action order, and daytime vote tallying without a human moderator.
+- **LAN Troubleshooting & Ephemeral Room State**: If the host opens the lobby while phones fail to connect, replace `127.0.0.1` / `localhost` (which points to the phone itself) with the host computer's LAN IP and port and allow the game port through OS / Windows Firewall; closing the terminal or restarting the Node process clears in-memory rooms and secret votes.
+- **中文痛点与速查场景（手机竖屏局域网联机A/B话题狼人杀聚会网页游戏）**：四到八人在客厅连同一个 Wi-Fi、不想下应用商店 App 也不想 `npm install` 装包，电脑跑 `node server.cjs --lan` 后全员手机浏览器扫二维码或输短房间号加入；两个公开座位代表 A/B 立场、其余人夜局前秘密暗投再发隐藏身份牌，竖屏按顺序结算改边、守卫、狼刀与狼美人魅惑、预言家查验身份兼最新立场、禁言与女巫用药及白天发言投票；支持生日轻松题库与严肃题库同房自由切换；排查手机误填 `127.0.0.1` 回环地址或防火墙拦截端口，注意重启 Node 服务会清空房间与暗投。
+
+## Quick Start
+```bash
+git clone https://github.com/yuzhang-zhong/duolingo-werewolf.git
+cd duolingo-werewolf
+node server.cjs --lan
+```
+
+## Explicit Boundaries & License
+- In-game UI and 200 topic prompts are in Simplified Chinese (`zh-CN`). Rooms live in memory inside one live Node.js process; static hosting such as GitHub Pages serves only the setup guide and cannot run the multiplayer room server.
+- **Non-open-source game license boundary**: Only the bundled QR code helper (`vendor/qrcode/LICENSE`) is MIT / Apache 2.0 licensed; repository game code and visual assets in `assets/` do not declare an open-source license, so contact the rights holder before reuse.
 
 ## Guides
 
