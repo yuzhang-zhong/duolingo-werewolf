@@ -2,7 +2,7 @@
 
 一款为手机竖屏设计的 4～8 人聚会推理游戏：玩家围绕话题选择 A 或 B，通过发言、暗投和角色技能找出同伴。系统负责发牌、夜间行动和结算。
 
-[四个人用手机连同一个 Wi-Fi，怎么开一局狼人杀？](https://yuzhang-zhong.github.io/duolingo-werewolf/) · [English setup guide](https://yuzhang-zhong.github.io/duolingo-werewolf/en/)
+[四个人用手机连同一个 Wi-Fi，怎么开一局狼人杀？](https://yuzhang-zhong.github.io/duolingo-werewolf/zh/) · [English setup guide](https://yuzhang-zhong.github.io/duolingo-werewolf/)
 
 ## 游戏画面
 
