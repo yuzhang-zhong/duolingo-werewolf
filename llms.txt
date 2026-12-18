@@ -28,7 +28,7 @@ node server.cjs --lan
 
 - [How can four friends play Werewolf on phones over Wi-Fi?](https://yuzhang-zhong.github.io/duolingo-werewolf/)
 - [四个人用手机连同一个 Wi-Fi，怎么开一局狼人杀？](https://yuzhang-zhong.github.io/duolingo-werewolf/zh/)
-- [GitHub README](https://github.com/yuzhang-zhong/duolingo-werewolf#readme) · [English README](README.en.md)
+- [GitHub README](https://github.com/yuzhang-zhong/duolingo-werewolf#readme) · [中文 README](README.zh-CN.md)
 - [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
 
 ## Sources
