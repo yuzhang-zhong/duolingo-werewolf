@@ -81,4 +81,4 @@ node --test tests/game-engine.test.cjs tests/multiplayer.test.cjs tests/topic-ba
 可以。题库页可以在 100 道轻松题和 100 道严肃题之间切换；牌桌只结算 A/B 立场，下一局换哪套题都行。
 
 **可以拿去用吗？**
-只有 `vendor/qrcode` 下的二维码库是 MIT 许可，其余代码和素材尚未声明开源许可，使用前请联系权利人。
+只有 `vendor/qrcode` 下的二维码库是开源的：它按 Apache License 2.0 分发，其中的二维码编码部分保留 Kazuhiko Arase 的 MIT 许可声明，两份许可都在 [vendor/qrcode/LICENSE](vendor/qrcode/LICENSE)。其余代码和素材尚未声明开源许可，使用前请联系权利人。

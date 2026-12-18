@@ -77,7 +77,7 @@ Rooms and secret votes are cleared, and the host creates a new room.
 Yes. The topic viewer switches between the 100 lighthearted and 100 serious prompts, and the game itself only tracks sides A and B, so the next round can use either deck.
 
 **Is the game open source?**
-Only the bundled QR code library under `vendor/qrcode` is MIT licensed. The rest of the code and assets have no open-source license yet.
+Only the bundled QR code library under `vendor/qrcode` is. It is distributed under the Apache License 2.0, and the QR encoder it includes keeps Kazuhiko Arase's MIT notice; both are in [vendor/qrcode/LICENSE](vendor/qrcode/LICENSE). The rest of the code and assets have no open-source license yet.
 
 ## Assets and licensing
 
